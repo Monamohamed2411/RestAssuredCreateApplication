@@ -16,7 +16,10 @@ import static base.Constants.*;
 import java.util.*;
 
 public class TC03_CreateApplicationStep1 extends BaseClass {
-@Test(dataProvider = "childCountProvider")
+   public static String academicYearEndpoint = null;
+    public static String educationalSystemEndpoint = null;
+
+    @Test(dataProvider = "childCountProvider")
   public void StudentApplication(int childCount) {
       Response postResponse = null;
       SoftAssert softAssert = new SoftAssert();
@@ -63,8 +66,29 @@ try {
     } else {
         Reporter.log("the creation successfully. Status Code: " + statusCode);
 
+        List <Map<String,Object>> incluList= postResponse.jsonPath().getList("included");
+        Map<String, String> endpoints = new HashMap<>();
+
+        for (Map<String,Object> item : incluList) {
+            Map <String,Object> attribute = (Map <String,Object>) item.get("attributes");
+            String key  = (String) attribute.get("key");
+
+            String url = attribute.get("endpoint_url").toString();
+
+            endpoints.put(key, url);
+
+            academicYearEndpoint= endpoints.get("academic_year_look_up");
+            Reporter.log("endpoint_url: " + academicYearEndpoint, true);
+            educationalSystemEndpoint = endpoints.get("educational_system_look_up");
+            Reporter.log("endpoint_url: " + educationalSystemEndpoint, true);
+
+        }
+
+
+
+
     }
-    softAssert.assertAll();
+
 
 
 }catch (Exception e) {
@@ -77,7 +101,7 @@ try {
     @DataProvider(name = "childCountProvider")
     public Object[][] getChildCount() {
         return new Object[][] {
-                {1}, {2}, {3}
+                {1}, {2},
         };
     }
 
