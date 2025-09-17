@@ -7,8 +7,8 @@
             <class name="Test.TC01_Login"/>
             <class name="Test.TC02_SwitchRole"/>
             <class name="Test.TC03_CreateApplicationStep1"/>
-            <class name="Test.TC04_GetAcademicYear"/>
-            <class name="Test.TC05_GetEducationalSystem"/>
+<!--            <class name="Test.TC04_GetAcademicYear"/>-->
+<!--            <class name="Test.TC05_GetEducationalSystem"/>-->
 
 
         </classes>

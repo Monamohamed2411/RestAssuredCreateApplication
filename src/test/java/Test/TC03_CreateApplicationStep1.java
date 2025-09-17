@@ -101,7 +101,7 @@ try {
     @DataProvider(name = "childCountProvider")
     public Object[][] getChildCount() {
         return new Object[][] {
-                {1}, {2},
+                {1},{2},
         };
     }
 

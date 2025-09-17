@@ -14,15 +14,16 @@ public class JsonFactory {
         String randomBetweenId = faker.number().digits(9);
         String randomNationalId = FirstDigit + randomBetweenId ;
         Faker fakerAr = new Faker(new Locale("ar"));
+        Faker fakerEn = new Faker(new Locale("En"));
 
         attributes.put("first_name", fakerAr.name().firstName());
-        attributes.put("first_name_en", "");
+        attributes.put("first_name_en", fakerEn.name().firstName());
         attributes.put("second_name", secondName);
-        attributes.put("second_name_en", "");
+        attributes.put("second_name_en", "ahemd");
         attributes.put("third_name", lastName);
-        attributes.put("third_name_en", "");
+        attributes.put("third_name_en", "mohamed");
         attributes.put("family_name", lastName);
-        attributes.put("family_name_en", "");
+        attributes.put("family_name_en", "mostafa");
         attributes.put("mother_name", "مني");
         attributes.put("student_gender", 0);
         attributes.put("image_uuid", null);
@@ -32,8 +33,9 @@ public class JsonFactory {
         attributes.put("national_id", randomNationalId);
         attributes.put("birth_date_hj", "2025-07-05");
         attributes.put("notes", "");
-        attributes.put("from_school_en", "");
-        attributes.put("from_school_ar", "");
+        attributes.put("from_school_en", "school");
+        attributes.put("from_school_ar", "مدر");
+        attributes.put("nationality", "3");
         attributes.put("terms", true);
         attributes.put("contract", true);
         attributes.put("other_parent", false);

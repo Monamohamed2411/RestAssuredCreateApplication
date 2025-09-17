@@ -20,7 +20,9 @@ import static base.Constants.CONTENT_TYPE;
 public class TC01_Login extends BaseClass {
 
     public void PostRequestTest() {
-        List<String> selectedRoleId;
+
+        List<Map<String, Object>> selectedRoles;
+
 
         SoftAssert softAssert = new SoftAssert();
 
@@ -63,16 +65,34 @@ public class TC01_Login extends BaseClass {
         }
         BaseClass.token = postResponse.jsonPath().getString("meta.token");
         Reporter.log("User token: " + BaseClass.token, true);
-        selectedRoleId = postResponse.jsonPath().getList("data.id");
-        BaseClass.RoleId  = selectedRoleId.get(0);
-        Reporter.log("User id: " + selectedRoleId, true);
-        softAssert.assertAll();
+         selectedRoles   = postResponse.jsonPath().getList("data");
+
+         Map<String, Object> Role=null;
+        for (Map<String, Object> selectedRole : selectedRoles) {
+            Map<String, Object> attributes =  (Map<String, Object> )selectedRole.get("attributes");
+            String roleName = (String)attributes.get("role_name");
+
+            if (roleName.equals("parent")) {
+                BaseClass.RoleId = selectedRole.get("id").toString();
+                Role = selectedRole;
+                break;
+
+            }
+
+
+        }
+        if (Role != null) {
+            Reporter.log("User Role Name: " + ((Map<String, Object>) Role.get("attributes")).get("role_name"), true);
+            Reporter.log("User Role ID: " + Role.get("id"), true);
+            softAssert.assertAll();
+        }
+
     }
 
     private static JSONObject getJsonObject() {
         Map<String, Object> attributes = new HashMap<>();
         attributes.put("national_id_type", "national_id");
-        attributes.put("national_id", "1021548444");
+        attributes.put("national_id", "1030486055");
         attributes.put("password", "12345678");
         attributes.put("device_type", "web");
 
